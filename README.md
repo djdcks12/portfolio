@@ -1,57 +1,122 @@
+<div align="center">
+
 # 게임 클라이언트 개발자 포트폴리오
 
-위메이드플레이에서 2021년 8월부터 유니티 클라이언트 개발을 하고 있습니다. 입사 초에는 애니팡 유지보수를 함께 맡았고 아쿠아스토리 유지보수도 병행했습니다. 2022년부터는 매치3 퍼즐 게임 **애니팡3**에서 이벤트와 퍼즐, 레벨 기획 도구를 개발하고 라이브에서 생긴 문제를 맡아 왔습니다.
+**Unity 클라이언트 개발 · 위메이드플레이 2021.08 ~**
 
-맡은 개발을 하면서 되풀이되는 일이 보이면 도구로 줄여 왔습니다. 처음에는 이벤트를 매번 처음부터 만들던 제 일부터 줄였고, 여유가 생기자 레벨 기획자가 손으로 하던 일을 줄였습니다. 2026년에는 AI로 팀 전체의 제작 방식을 바꾸는 일을 했습니다.
+라이브 매치3 퍼즐 게임 **애니팡3**에서 이벤트와 퍼즐 기능을 만들고, 되풀이되는 일을 도구로 줄여 왔습니다.<br>
+2026년에는 기획 · 일정 · 리소스 · 데이터 배포를 잇는 AI 도구를 만들었습니다.
 
-## 2026년: AI로 바꾼 제작 방식
+![Unity](https://img.shields.io/badge/Unity-000000?style=flat-square&logo=unity&logoColor=white)
+![C#](https://img.shields.io/badge/C%23-512BD4?style=flat-square&logo=dotnet&logoColor=white)
+![UniRx](https://img.shields.io/badge/UniRx-6E40C9?style=flat-square)
+![DOTween](https://img.shields.io/badge/DOTween-2D9D78?style=flat-square)
+![Spine](https://img.shields.io/badge/Spine-FF6A00?style=flat-square)
+![Jenkins](https://img.shields.io/badge/Jenkins-D24939?style=flat-square&logo=jenkins&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-5FA04E?style=flat-square&logo=nodedotjs&logoColor=white)
+![MCP](https://img.shields.io/badge/MCP-111111?style=flat-square&logo=modelcontextprotocol&logoColor=white)
+![ML-Agents](https://img.shields.io/badge/ML--Agents-000000?style=flat-square&logo=unity&logoColor=white)
+
+</div>
+
+<table>
+  <tr>
+    <td align="center"><h2>18개</h2>제가 설계한 공용 기반을<br>쓰는 이벤트</td>
+    <td align="center"><h2>10개</h2>2025년 제가 개발한<br>새 이벤트</td>
+    <td align="center"><h2>3일 → 1일</h2>맵 데이터<br>배포 자동화</td>
+    <td align="center"><h2>일주일 → 19분</h2>그림 한 장을<br>레이어 PSD로</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td align="center"><img src="./images/summon-wave.gif" width="260"/><br><sub>캐릭터 스킬 · 바다의 신 블루</sub></td>
+    <td align="center"><img src="./images/paint.gif" width="120"/><br><sub>퍼즐 오브젝트 · 물감 채우기</sub></td>
+    <td align="center"><img src="./images/paint-attack.gif" width="230"/><br><sub>캐릭터 스킬 · 천재 화가 애니</sub></td>
+  </tr>
+</table>
+
+## 2026 · AI로 바꾼 제작 과정
+
+<table>
+  <tr>
+    <td width="33%" valign="top">
 
 ### [AI 제작 시스템](./ai-production-system.md)
 
-이벤트 하나를 내보내려면 기획자, 아트 담당자, 서버와 클라이언트 개발자, QA를 차례로 거치는데, 필요한 내용이 앞사람 머릿속에만 있어서 매번 찾아가 물어야 했습니다. 팀 일정표에서 시작해 게임 코드를 읽는 AI, 기획 위키, 리소스 자동 배포, 데이터 자동 셋팅을 차례로 만들고 하나로 이었습니다. 기획자 5명이 남긴 결정 1,500건 이상이 이유와 함께 위키에 쌓였고, 기획팀은 기획서를 반드시 기획 AI로 마무리하기로 합의했습니다.
+기획 → 일정 → 리소스 → 데이터 → 배포를 하나로 이은 사내 도구
+
+- 팀 일정표, 기획 위키
+- 게임 코드를 읽는 AI (MCP)
+- 리소스 자동 배포, 데이터 자동 셋팅
+
+기획자 5명 · 기획 70개+ · **결정 1,500건+** 기록
+
+</td>
+    <td width="33%" valign="top">
 
 ### [psdMaker](./psdmaker.md)
 
-생성형 AI가 그린 월드맵 그림 한 장을, 배경과 오브젝트와 그림자가 레이어로 나뉜 포토샵 파일(PSD) 초안으로 바꾸는 웹 도구입니다. 아티스트가 손으로 일주일 걸려 떼어 내던 작업이었는데, 출시한 월드맵 한 장에서 약 19분 만에 오브젝트 22개가 나뉜 초안이 나왔습니다.
+AI가 그린 그림 한 장을 레이어가 나뉜 포토샵 파일로 바꾸는 웹 도구
+
+- 가려진 부분까지 다시 그리기
+- 빈 배경, 그림자 레이어
+- AI가 스스로 점검하고 고침
+
+손으로 **일주일** → 도구로 **19분**
+
+</td>
+    <td width="33%" valign="top">
 
 ### [UNITY-ROSLYN-REPL](https://github.com/djdcks12/UNITY-ROSLYN-REPL)
 
-실행 중인 유니티 게임에 고친 코드를 넣어 보고 언제든 되돌리는 도구입니다. 다시 컴파일하느라 플레이하던 상태를 잃지 않아도 되게 만들어 공개했고, AI 코딩 에이전트도 같은 방법으로 자기가 고친 코드를 확인하게 했습니다.
+실행 중인 유니티 게임에 고친 코드를 넣어 보고 되돌리는 도구 (공개)
 
-## 애니팡3 개발 (2022~)
+- 다시 컴파일하지 않고 확인
+- 플레이하던 상태 그대로 유지
+- AI 에이전트도 같은 방법으로 검증
+
+**오픈소스** 공개
+
+</td>
+  </tr>
+</table>
+
+## 애니팡3 개발 (2022 ~)
 
 ### [공용 이벤트 기반](./event-system.md)
-
-이벤트마다 데이터 형식과 서버 통신 방식이 달라 매번 처음부터 만들던 것을, 같은 흐름은 공용으로 쓰고 규칙과 화면만 새로 만들게 바꿨습니다. 지금까지 18개 이벤트가 이 기반 위에서 만들어졌습니다. 기반이 너무 커지는 문제를 겪고 설계 기준을 바꾼 과정까지 담았습니다.
+이벤트마다 처음부터 만들던 것을, 같은 흐름은 공용으로 쓰고 규칙과 화면만 새로 만들게 바꿈
+- 공통 이벤트 컨트롤러, MVC 팝업 구조, 기획 시트 표준화
+- 데이터 연동 약 1주 + UI 약 1주로 나눠 동시에 진행
+- 기반이 너무 커지는 문제를 겪고 설계 기준을 바꾼 과정까지
 
 ### [이벤트 콘텐츠](./content-development.md)
+랭킹전 · 실시간 경쟁 · 컬렉션 · 로그라이크 · 캐릭터 대여 등 클라이언트 개발을 맡아 출시한 이벤트
+- 서버 연동 상태 관리, 중도 이탈, 재접속, 기간 종료 처리
+- 2025년 한 해 새 이벤트 10개 개발
 
-랭킹전, 실시간 경쟁, 컬렉션, 로그라이크 전투, 캐릭터 대여 등 클라이언트 개발을 맡은 이벤트입니다. 2025년에는 공용 이벤트 기반 위에서 새 이벤트 10개의 개발을 맡았습니다.
-
-### [퍼즐 장애물](./ingame-objects.md) · [캐릭터 스킬](./character-skills.md)
-
-컨베이어 벨트, 먹물 문어, 물감 채우기 같은 보드 오브젝트와, 칸마다 매긴 우선순위 점수로 공격할 곳을 고르는 캐릭터 스킬입니다.
+### [퍼즐 오브젝트](./ingame-objects.md) · [캐릭터 스킬](./character-skills.md)
+- 컨베이어 벨트, 먹물 문어, 물감 채우기 등 보드 오브젝트
+- 칸마다 매긴 우선순위 점수로 공격 위치를 고르는 스킬, 전략 패턴으로 범위만 바꿔 끼움
 
 ### [도구 개발과 오토플레이](./tools-development.md)
-
-레벨 기획자가 같은 스테이지를 수십 번 플레이하던 일을 대신하는 오토플레이를 만들고, 그 플레이를 AI가 따라 배우게 하는 실험을 Unity ML-Agents로 했습니다. 이 실험을 사내 개발 세미나에서 발표해 세미나 상을 받았습니다.
+- 레벨 기획자 대신 스테이지를 반복 플레이하는 오토플레이
+- Unity ML-Agents로 오토플레이를 따라 배우는 AI 실험 (세미나 발표로 상)
+- 팀 일정표, 맵툴 개선
 
 ### [최적화와 자동화](./optimization.md)
-
-0.5초 넘게 걸리던 팝업 로딩을 없앤 에셋 번들 재구성, 3일 걸리던 맵 데이터 배포를 1일로 줄인 자동화, 월드맵 드로우콜 정리, Burst와 Job System으로 만든 회전팡 방향 계산을 담았습니다.
+- 팝업 로딩 지연 **0.5초** 제거, 월드맵 드로우콜 **170+ → 100~110**
+- 슬랙 버튼 하나로 맵 데이터 검사, 배포 (**3일 → 1일**)
+- Burst + Job System으로 회전팡 방향 계산
 
 ## 함께 맡았던 프로젝트
 
-- [애니팡](./anipang.md): 입사 후 약 2년 동안 플랫폼 정책 대응과 유저 문의 버그 수정
-- [아쿠아스토리](./aquastory.md): 자체 엔진으로 만든 장기 서비스 게임의 유지보수
-
-## 기술
-
-- 게임 클라이언트: Unity, C#, UniRx, DOTween, Spine, AssetBundle(LZ4), Burst, Job System
-- 도구와 자동화: Unity 에디터 확장, Jenkins, 슬랙 연동, Node.js, SQLite, Roslyn
-- AI: AI 코딩 에이전트, MCP, 이미지 생성 모델, Unity ML-Agents
+| 프로젝트 | 맡은 일 |
+| --- | --- |
+| [애니팡](./anipang.md) | 입사 후 약 2년, 플랫폼 정책 대응 · 유저 문의 버그 수정 · 레거시 코드 문서화 |
+| [아쿠아스토리](./aquastory.md) | 자체 엔진 장기 서비스 게임 유지보수, 플랫폼 대응 · UI와 오퍼 개선 |
 
 ## 그 밖의 활동
 
-- 사내 개발 세미나 발표 3회, 세미나 상
+- 사내 개발 세미나 발표 3회, 세미나 상 (매치3 자동 플레이와 ML)
 - 사내 AI 동호회 회장

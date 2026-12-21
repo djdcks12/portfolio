@@ -1,15 +1,44 @@
+<div align="center">
+
 # 아쿠아스토리
 
-10년 넘게 서비스된, 자체 엔진으로 만든 게임입니다. 플랫폼 대응과 UI, 오퍼 개선 같은 유지보수를 맡았습니다.
+**10년 넘게 서비스된, 자체 엔진으로 만든 게임의 유지보수**
 
-## 맡은 일
+![Adobe Animate](https://img.shields.io/badge/Adobe%20Animate-UI%20%2F%20Popup-9A0000?style=flat-square)
+![IntelliJ IDEA](https://img.shields.io/badge/IntelliJ%20IDEA-000000?style=flat-square&logo=intellijidea&logoColor=white)
+![Kakao](https://img.shields.io/badge/Kakao-FFCD00?style=flat-square&logo=kakaotalk&logoColor=000000)
 
-- iOS와 안드로이드의 마켓 정책 변경, 카카오 마이그레이션에 맞춰 수정했습니다.
-- 카카오와 구글 로그인 같은 플랫폼 연동을 유지보수하고, 플랫폼 팀과 함께 서드파티 도구를 적용했습니다.
-- Adobe Animate로 UI와 팝업을 직접 작업했습니다.
-- 무리 지어 다니는 물고기, 움직이는 장식 같은 콘텐츠 기능을 추가하고 고쳤습니다.
-- 반복해서 열리는 이벤트의 오퍼 화면을 쓰기 편하게 고쳤습니다.
+</div>
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+
+### 플랫폼 대응
+- iOS, 안드로이드 마켓 정책 변경, 카카오 마이그레이션 대응
+- 카카오, 구글 로그인 등 플랫폼 연동 유지보수
+- 플랫폼 팀과 함께 서드파티 도구 적용
+
+</td>
+    <td width="50%" valign="top">
+
+### 콘텐츠와 UI
+- Adobe Animate로 UI와 팝업 직접 작업
+- 무리 지어 다니는 물고기, 움직이는 장식 등 콘텐츠 기능 추가, 개선
+- 반복해서 열리는 이벤트의 오퍼 화면 개선
+
+</td>
+  </tr>
+</table>
 
 ## 작업 방식
 
-자체 엔진이라 작업 과정도 달랐습니다. Adobe Animate에서 UI를 연결해 swf와 fla로 내보낸 뒤 자체 도구로 변환했고, IntelliJ IDEA로 직접 실행하고 디버깅했습니다.
+자체 엔진이라 작업 과정도 달랐습니다.
+
+```mermaid
+flowchart LR
+    A["Adobe Animate<br/>UI 연결"]:::step --> B["swf · fla로<br/>내보내기"]:::step --> C["자체 도구로<br/>변환"]:::step --> D["IntelliJ IDEA<br/>실행 · 디버깅"]:::out
+
+    classDef step fill:#E8F1FF,stroke:#3B82F6,color:#0B1F44
+    classDef out fill:#E7F8EE,stroke:#22A06B,color:#0B3D24
+```
