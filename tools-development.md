@@ -12,7 +12,7 @@
 
 </div>
 
-**[오토플레이](#오토플레이)** · **[ML-Agents 실험](#ml-agents--ai가-따라-배우면-더-잘-둘까)** · **[팀 일정표](#팀-일정표)** · **[맵툴 개선](#맵툴-개선)** · **[UNITY-ROSLYN-REPL](#unity-roslyn-repl)** · **[사내 개발 세미나](#사내-개발-세미나)**
+**[오토플레이](#오토플레이)** · **[ML-Agents 실험](#ml-agents-모방-학습-실험)** · **[팀 일정표](#팀-일정표)** · **[맵툴 개선](#맵툴-개선)** · **[UNITY-ROSLYN-REPL](#unity-roslyn-repl)** · **[사내 개발 세미나](#사내-개발-세미나)**
 
 ## 오토플레이
 
@@ -142,7 +142,7 @@ foreach (var specialBlock in allSpecialBlocks)
 
 </details>
 
-## ML-Agents · AI가 따라 배우면 더 잘 둘까
+## ML-Agents 모방 학습 실험
 
 오토플레이의 점수는 제가 정한 규칙이라, 점수로 정해 두지 않은 판단은 하지 못합니다. **오토플레이가 두는 수를 보고 배우는 AI를 Unity ML-Agents로 실험**했습니다.
 
