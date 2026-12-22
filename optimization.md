@@ -2,7 +2,7 @@
 
 # 최적화와 자동화
 
-**로딩 · 드로우콜 · 연산 병목을 줄이고, 손으로 하던 배포를 자동화한 작업**
+**로딩 · 렌더링 · 연산 병목을 줄이고, 손으로 하던 배포를 자동화한 작업**
 
 ![AssetBundle](https://img.shields.io/badge/AssetBundle-LZ4-333333?style=flat-square&logo=unity&logoColor=white)
 ![Burst & Job System](https://img.shields.io/badge/Burst%20%26%20Job%20System-333333?style=flat-square&logo=unity&logoColor=white)
@@ -25,7 +25,7 @@
 | 1 | [에셋 번들 구조 개선](#1-에셋-번들-구조-개선) | 팝업을 번들로 분리하고 공통 리소스를 정리 |
 | 2 | [맵 데이터 배포 자동화](#2-맵-데이터-배포-자동화) | 슬랙 버튼 하나로 모으기 · 검사 · 올리기 · 알림 |
 | 3 | [JSON 파싱 개편](#3-json-파싱-개편) | 필드마다 손으로 꺼내던 파싱을 자동 직렬화로 |
-| 4 | [월드맵 드로우콜](#4-월드맵-드로우콜) | Canvas 분리 · 풀링 · Atlas 통합 |
+| 4 | [월드맵 batch 줄이기](#4-월드맵-batch-줄이기) | Canvas 분리 · 풀링 · Atlas 통합 |
 | 5 | [에디터 자동화](#5-에디터-자동화) | 번들 제작 · Atlas 생성 자동화 |
 | 6 | [회전팡 방향 계산](#6-회전팡-방향-계산-burst--job-system) | UInt128 비트마스크 + Burst + Job System |
 | 7 | [그 밖에](#7-그-밖에) | 셔플 패턴 배치, 스태틱 시트 로딩 정리 |
@@ -119,42 +119,44 @@ foreach (var node in json["rewards"].AsArray)
 
 ```csharp
 // --- After: 어댑터 기반 자동 직렬화 (구조 예시) ---
-// IJsonAdapter를 구현하면 리플렉션 기반으로 자동 바인딩
+// 어댑터는 기본값이 든 인스턴스를 꺼내, 기본(리플렉션) 바인딩에 넘기기만 함
 // 데이터 클래스에 필드만 추가하면 파싱 코드 수정 불필요
 class EventDataAdapter : IJsonAdapter<EventDataModel>
 {
-    EventDataModel Deserialize(in JsonDeserializationContext<EventDataModel> context)
+    public EventDataModel Deserialize(in JsonDeserializationContext<EventDataModel> context)
     {
         var view = context.SerializedValue.AsObjectView();
         var result = context.GetInstance();
 
         // 필드명과 JSON 키가 매칭되면 자동 처리
-        // 중첩 구조, 배열, nullable 모두 어댑터가 처리
+        // 중첩 구조, 배열도 기본 바인딩이 처리
         context.ContinueVisitation(ref result, view);
         return result;
     }
+
+    // Serialize는 생략
 }
 
 // 데이터 클래스는 구조만 선언 — 파싱 로직 없음
 class EventDataModel
 {
-    int id;
-    string name;
-    List<int> rewards;
+    public int id;
+    public string name;
+    public List<int> rewards;
     // 필드 추가 시 여기만 수정하면 자동 반영
 }
 ```
 
 </details>
 
-## 4. 월드맵 드로우콜
+## 4. 월드맵 batch 줄이기
 
 <table>
   <tr>
     <td width="50%" valign="top">
 
 **문제**
-- 팝업과 이벤트 UI가 늘 때마다 드로우콜이 크게 증가
+- 팝업과 이벤트 UI가 늘 때마다 batch 수가 크게 증가
 - 공통 리소스가 프리팹마다 중복 포함
 
 </td>
@@ -163,7 +165,7 @@ class EventDataModel
 **개선**
 - 공통 UI 요소를 별도 Canvas로 분리하고 풀링
 - 공통 스프라이트를 Atlas로 통합
-- 기본 상태의 드로우콜 기준을 정해 유지
+- 기본 상태의 batch 수 기준을 정해 유지
 
 </td>
   </tr>
@@ -212,8 +214,7 @@ flowchart LR
 [BurstCompile]
 struct RotationScoreJob : IJobParallelFor
 {
-    // 읽기 전용: 보드 상태 (비트마스크), 각도별 충돌 결과
-    [ReadOnly] public NativeArray<UInt128> boardState;
+    // 읽기 전용: 각도 범위별 타격 칸(UInt128 비트마스크), 칸별 우선순위 점수
     [ReadOnly] public NativeArray<AngleRangeData> angleRanges;
     [ReadOnly] public NativeArray<int> priorityMap;
 
@@ -245,14 +246,13 @@ var scores = new NativeArray<int>(rangeCount, Allocator.TempJob);
 
 var job = new RotationScoreJob
 {
-    boardState = boardStateNative,
     angleRanges = angleRangesNative,
     priorityMap = priorityMapNative,
     scores = scores
 };
 
 // 워커 스레드에 분산 → Complete로 대기
-job.Schedule(rangeCount, batchSize: 4).Complete();
+job.Schedule(rangeCount, 4).Complete();
 
 // 최고 점수 범위의 중간 각도를 최적 각도로 결정
 int bestRange = FindMaxIndex(scores);
@@ -265,5 +265,5 @@ scores.Dispose();
 
 ## 7. 그 밖에
 
-- **셔플 패턴 배치**: 셔플 때 단순 랜덤이 아니라, 한 번의 스왑으로 5개 일렬 매칭(회전팡)을 만들 수 있는 패턴이 놓이게 함. 가로와 세로 기준 12가지 패턴을 보드에 놓을 수 있는지 검증해 적용하고, 놓을 수 없으면 일반 셔플로 돌아감
+- **셔플 패턴 배치**: 셔플 때 단순 랜덤이 아니라, 한 번의 스왑으로 5개 일렬 매칭(회전팡)을 만들 수 있는 패턴이 놓이게 함. 애니팡3 규칙에 맞춘 가로, 세로 12가지 패턴을 보드에 놓을 수 있는지 검증해 적용하고, 놓을 수 없으면 일반 셔플로 돌아감
 - **스태틱 시트 로딩 정리**: 맵 데이터와 스태틱 시트에 중복으로 있던 데이터를 한곳으로 모아 중복 로딩을 없애고, 운영 중 데이터가 서로 어긋나는 문제를 줄임

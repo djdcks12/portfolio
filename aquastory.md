@@ -37,7 +37,7 @@
 
 ```mermaid
 flowchart LR
-    A["Adobe Animate<br/>UI 연결"]:::step --> B["swf · fla로<br/>내보내기"]:::step --> C["자체 도구로<br/>변환"]:::step --> D["IntelliJ IDEA<br/>실행 · 디버깅"]:::out
+    A["Adobe Animate<br/>UI 연결"]:::step --> B["fla 저장<br/>swf로 내보내기"]:::step --> C["자체 도구로<br/>변환"]:::step --> D["IntelliJ IDEA<br/>실행 · 디버깅"]:::out
 
     classDef step fill:#E8F1FF,stroke:#3B82F6,color:#0B1F44
     classDef out fill:#E7F8EE,stroke:#22A06B,color:#0B3D24

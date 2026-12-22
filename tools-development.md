@@ -93,7 +93,7 @@ foreach (var index in AllValidCells())
 }
 
 // 3단계: 상황별 보너스를 더하고 음수는 0으로
-foreach (var key in scoreMap.Keys)
+foreach (var key in scoreMap.Keys.ToList())  // 순회 중에 값을 바꾸므로 키를 복사
 {
     scoreMap[key] += customBonusMap.GetValueOrDefault(key, 0);
     scoreMap[key] = Math.Max(0, scoreMap[key]);

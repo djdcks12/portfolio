@@ -12,6 +12,8 @@
 
 </div>
 
+보드 위에서 발동하는 캐릭터 스킬은 [캐릭터 스킬](./character-skills.md)에 따로 정리했습니다.
+
 ## 컨베이어 벨트
 
 <table>
@@ -108,7 +110,7 @@
 
 <table>
   <tr>
-    <td width="30%" align="center"><img src="./images/paint.gif" width="180"/></td>
+    <td width="30%" align="center"><img src="./images/paint.gif" width="220"/></td>
     <td valign="top">
 
 **블록을 맞춰 보드의 정해진 영역을 물감으로 채워 나가는 미션 오브젝트**
@@ -172,7 +174,7 @@ foreach (var tile in activeTiles)
 // --- 8방향 인접 탐색 → 형태 결정 (구조 예시) ---
 // 상하좌우 4방향 연결 패턴의 조합은 2^4 = 16가지이지만,
 // 회전 대칭을 고려하면 6가지 기본 형태로 축소됨.
-// type 1~6: 끝점 / 직선 / 곡선 / T자 / 교차 / 사면연결
+// type 1~6: 끝점 / 곡선 / 직선 / T자 / 교차 / 고립(이웃 없음)
 // rotation: 0 / 90 / 180 / 270
 // cornerLT, cornerRT, cornerLB, cornerRB: 모서리 스프라이트 표시 여부
 {

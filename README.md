@@ -7,6 +7,8 @@
 라이브 매치3 퍼즐 게임 **애니팡3**에서 이벤트와 퍼즐 기능을 만들고, 되풀이되는 일을 도구로 줄여 왔습니다.<br>
 2026년에는 기획 · 일정 · 리소스 · 데이터 배포를 잇는 AI 도구를 만들었습니다.
 
+서영찬 · [djdcks135@gmail.com](mailto:djdcks135@gmail.com)
+
 ![Unity](https://img.shields.io/badge/Unity-000000?style=flat-square&logo=unity&logoColor=white)
 ![C#](https://img.shields.io/badge/C%23-512BD4?style=flat-square&logo=dotnet&logoColor=white)
 ![UniRx](https://img.shields.io/badge/UniRx-6E40C9?style=flat-square)
@@ -24,15 +26,15 @@
     <td align="center"><h2>18개</h2>제가 설계한 공용 기반을<br>쓰는 이벤트</td>
     <td align="center"><h2>10개</h2>2025년 제가 개발한<br>새 이벤트</td>
     <td align="center"><h2>3일 → 1일</h2>맵 데이터<br>배포 자동화</td>
-    <td align="center"><h2>일주일 → 19분</h2>그림 한 장을<br>레이어 PSD로</td>
+    <td align="center"><h2>일주일 → 19분</h2>그림 한 장을<br>레이어 PSD 초안으로</td>
   </tr>
 </table>
 
 <table>
   <tr>
-    <td align="center"><img src="./images/summon-wave.gif" width="260"/><br><sub>캐릭터 스킬 · 바다의 신 블루</sub></td>
-    <td align="center"><img src="./images/paint.gif" width="120"/><br><sub>퍼즐 오브젝트 · 물감 채우기</sub></td>
-    <td align="center"><img src="./images/paint-attack.gif" width="230"/><br><sub>캐릭터 스킬 · 천재 화가 애니</sub></td>
+    <td align="center"><img src="./images/stadium.png" width="120"/><br><sub>이벤트 · 스타디움</sub></td>
+    <td align="center"><img src="./images/witch-attack1.png" width="148"/><br><sub>이벤트 · 마녀의 습격</sub></td>
+    <td align="center"><img src="./images/paint.gif" width="256"/><br><sub>퍼즐 오브젝트 · 물감 채우기</sub></td>
   </tr>
 </table>
 
@@ -57,13 +59,13 @@
 
 ### [psdMaker](./psdmaker.md)
 
-AI가 그린 그림 한 장을 레이어가 나뉜 포토샵 파일로 바꾸는 웹 도구
+AI가 그린 그림 한 장을 레이어가 나뉜 포토샵 파일 초안으로 바꾸는 웹 도구
 
 - 가려진 부분까지 다시 그리기
 - 빈 배경, 그림자 레이어
 - AI가 스스로 점검하고 고침
 
-손으로 **일주일** → 도구로 **19분**
+손으로 **일주일** → 초안까지 **19분**
 
 </td>
     <td width="33%" valign="top">
@@ -72,7 +74,7 @@ AI가 그린 그림 한 장을 레이어가 나뉜 포토샵 파일로 바꾸는
 
 실행 중인 유니티 게임에 고친 코드를 넣어 보고 되돌리는 도구 (공개)
 
-- 다시 컴파일하지 않고 확인
+- 유니티 전체를 다시 컴파일하지 않고 확인
 - 플레이하던 상태 그대로 유지
 - AI 에이전트도 같은 방법으로 검증
 
@@ -95,9 +97,9 @@ AI가 그린 그림 한 장을 레이어가 나뉜 포토샵 파일로 바꾸는
 - 서버 연동 상태 관리, 중도 이탈, 재접속, 기간 종료 처리
 - 2025년 한 해 새 이벤트 10개 개발
 
-### [퍼즐 오브젝트](./ingame-objects.md) · [캐릭터 스킬](./character-skills.md)
+### [퍼즐 오브젝트](./ingame-objects.md)
 - 컨베이어 벨트, 먹물 문어, 물감 채우기 등 보드 오브젝트
-- 칸마다 매긴 우선순위 점수로 공격 위치를 고르는 스킬, 전략 패턴으로 범위만 바꿔 끼움
+- 장애물을 미션 목표로도 쓸 수 있게 시스템화, 기획자가 맵툴에서 설정
 
 ### [도구 개발과 오토플레이](./tools-development.md)
 - 레벨 기획자 대신 스테이지를 반복 플레이하는 오토플레이
@@ -105,7 +107,7 @@ AI가 그린 그림 한 장을 레이어가 나뉜 포토샵 파일로 바꾸는
 - 팀 일정표, 맵툴 개선
 
 ### [최적화와 자동화](./optimization.md)
-- 팝업 로딩 지연 **0.5초** 제거, 월드맵 드로우콜 **170+ → 100~110**
+- 팝업 로딩 지연 **0.5초** 제거, 월드맵 batch 수 **170+ → 100~110**
 - 슬랙 버튼 하나로 맵 데이터 검사, 배포 (**3일 → 1일**)
 - Burst + Job System으로 회전팡 방향 계산
 
