@@ -32,9 +32,10 @@ Unity 클라이언트 개발 · 위메이드플레이 2021.08 ~
 
 <table>
   <tr>
-    <td align="center"><img src="./images/stadium.png" width="120"/><br><sub>이벤트 · 스타디움</sub></td>
-    <td align="center"><img src="./images/witch-attack1.png" width="148"/><br><sub>이벤트 · 마녀의 습격</sub></td>
-    <td align="center"><img src="./images/paint.gif" width="256"/><br><sub>퍼즐 오브젝트 · 물감 채우기</sub></td>
+    <td align="center"><img src="./images/cloud-bridge.png" width="122"/><br><b>구름길을 건너라</b><br><sub>실시간 생존전 · 서버 연동</sub></td>
+    <td align="center"><img src="./images/stadium.png" width="138"/><br><b>스타디움</b><br><sub>시즌 랭킹전</sub></td>
+    <td align="center"><img src="./images/witch-attack1.png" width="172"/><br><b>마녀의 습격</b><br><sub>로그라이크 전투</sub></td>
+    <td align="center"><img src="./images/card-collect2.png" width="169"/><br><b>카드 모으기</b><br><sub>9개 세트 컬렉션</sub></td>
   </tr>
 </table>
 
